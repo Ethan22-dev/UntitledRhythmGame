@@ -2,18 +2,24 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using System.Collections;
+using DG.Tweening;
+using Unity.Content;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private Image fadeImage;
+
+    [Header("Tween Params")]
+    [SerializeField] private CanvasGroup canvas;
+    [SerializeField] private RectTransform rectTransform;
+    private float fadeTime = 1.0f;
 
     public void FadeAndLoad(string sceneName, float duration)
     {
         StartCoroutine(FadeTransition(sceneName, duration));
     }
 
-    //Plays a fade in effect and changes the scene
-    IEnumerator FadeTransition(string sceneName, float duration)
+    IEnumerator FadeTransition(string sceneName, float duration) //Plays a fade in effect and changes the scene
     {
         float time = 0;
         Color color = fadeImage.color;
@@ -31,8 +37,7 @@ public class UIManager : MonoBehaviour
         SceneManager.LoadScene(sceneName);
     }
 
-    //Plays a fade out effect when the new scene is loaded
-    IEnumerator FadeOut()
+    IEnumerator FadeOut() //Plays a fade out effect when the new scene is loaded
     {
         float time = 0;
         Color color = fadeImage.color;
@@ -61,6 +66,23 @@ public class UIManager : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    public void LoadCredits() //Opens the credits panel with a bounce animation
+    {
+        canvas.gameObject.SetActive(true);
+        canvas.alpha = 0.0f;
+        rectTransform.transform.localPosition = new Vector3(0f, -1000f, 0f);
+        rectTransform.DOAnchorPos(new Vector2(0f, 0f), fadeTime, false).SetEase(Ease.OutElastic);
+        canvas.DOFade(1, fadeTime);
+    }
+
+    public void CloseCredits() //Closes the credits panel with a fade efcet
+    {
+        canvas.alpha = 0.0f;
+        rectTransform.transform.localPosition = new Vector3(0f, 0f, 0f);
+        rectTransform.DOAnchorPos(new Vector2(0f, -1500f), fadeTime, false).SetEase(Ease.InOutQuint);
+        canvas.DOFade(1, fadeTime);
     }
 
     private void Start()

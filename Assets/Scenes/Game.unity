@@ -559,6 +559,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   fadeImage: {fileID: 1024328983}
+  canvas: {fileID: 0}
+  rectTransform: {fileID: 0}
 --- !u!4 &622862501
 Transform:
   m_ObjectHideFlags: 0
@@ -591,7 +593,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1024328983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -911,7 +913,7 @@ MonoBehaviour:
   agent: {fileID: 1240278425}
   chaseDistance: 10
   attackDistance: 3
-  patrolWaitTime: 2
+  patrolWaitTime: 1
   waitTimer: 0
 --- !u!195 &1240278425
 NavMeshAgent:
@@ -1072,7 +1074,7 @@ Transform:
   m_GameObject: {fileID: 1787183528}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: -8.44, y: 1, z: 0.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1098,7 +1100,7 @@ SceneRoots:
   - {fileID: 1047594266}
   - {fileID: 470411061}
   - {fileID: 354012809}
-  - {fileID: 622862501}
   - {fileID: 1787183533}
   - {fileID: 1240278423}
   - {fileID: 74085377}
+  - {fileID: 622862501}

@@ -22,7 +22,10 @@ public class EnemyChase : MonoBehaviour
 
     void PatrolLogic()
     {
-        if (patrolPoints.Length == 0) return; //If no patrol points, do nothing
+        if (patrolPoints.Length == 0)
+        {
+            return; //If no patrol points, do nothing
+        }
 
         if (!agent.pathPending && agent.remainingDistance < 0.5f) //Check if agent (enemy) reahced current target
         {
@@ -30,8 +33,7 @@ public class EnemyChase : MonoBehaviour
 
             if (waitTimer >= patrolWaitTime) //After waiting, move to next patrol point
             {
-                currentPatrolIndex = (currentPatrolIndex + 1) %
-                patrolPoints.Length;
+                currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
                 agent.SetDestination(patrolPoints[currentPatrolIndex].position);
                 waitTimer = 0f;
             }
