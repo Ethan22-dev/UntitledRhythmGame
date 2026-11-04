@@ -7,8 +7,13 @@ public class PlayerMovement : MonoBehaviour
 
     private InputAction moveAction;
     private InputAction jumpAction;
+    private InputAction dashAction;
 
     public float moveSpeed = 5f;
+    public float jumpForce = 5f;
+    public float dashForce = 10f;
+    public float cooldown = 5f;
+    private float cooldownTimer = 0f;
     bool isGrounded = true;
     private void OnEnable()
     {
@@ -19,6 +24,9 @@ public class PlayerMovement : MonoBehaviour
     {
         moveAction = inputActions.FindAction("Move");
         jumpAction = inputActions.FindAction("Jump");
+        dashAction = inputActions.FindAction("dash");
+
+        cooldownTimer = cooldown;
     }
 
     void Update()
@@ -30,5 +38,35 @@ public class PlayerMovement : MonoBehaviour
         Vector3 movement = new Vector3(horizontal, 0f, vertical);
 
         transform.Translate(movement * moveSpeed * Time.deltaTime, Space.World);
+
+        if (jumpAction.triggered && isGrounded)
+        {
+            GetComponent<Rigidbody>().AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            isGrounded = false;
+        }
+
+        if (dashAction.triggered && cooldownTimer <= 0)
+        {
+            Vector3 dashDirection = new Vector3(horizontal, 0f, vertical).normalized;
+            GetComponent<Rigidbody>().AddForce(dashDirection * dashForce, ForceMode.Impulse);
+            Debug.Log("dashing");
+            cooldownTimer = cooldown;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (cooldownTimer > 0)
+        {
+            cooldownTimer -= Time.fixedDeltaTime;
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.tag == "floor")
+        {
+            isGrounded = true;
+        }
     }
 }
