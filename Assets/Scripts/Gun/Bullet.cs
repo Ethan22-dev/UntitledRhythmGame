@@ -9,12 +9,12 @@ public class Bullet : MonoBehaviour
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
-            Enemy enemy = collision.gameObject.GetComponent<Enemy>();
+            EnemyManager enemy = collision.gameObject.GetComponent<EnemyManager>();
             enemy.TakeDamage(_damageValue);
         }
         if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            PlayerController player = collision.gameObject.GetComponent<PlayerController>();
+            PlayerManager player = collision.gameObject.GetComponent<PlayerManager>();
             player.TakeDamage(_damageValue);
         }
         Destroy(this.gameObject);

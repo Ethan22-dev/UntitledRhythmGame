@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Gun: Weapon
+public class Gun: GunManager
 {
     public GameObject _bulletPrefab;
     public Transform _firingPoint;
