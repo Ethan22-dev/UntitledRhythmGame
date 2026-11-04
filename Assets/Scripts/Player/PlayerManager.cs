@@ -35,6 +35,15 @@ public class PlayerManager: MonoBehaviour
     public GameObject bulletPrefab;
     public GameObject bulletSpawnPoint;
     public float bulletLifetime;
+    public AudioManager audioManager;
+    public AudioClip attackSound;
+    //Rate of attack for weapon
+    public float _attackRate;
+    //Time since last attack
+    protected float _timeSinceAttack = 0.0f;
+    //Can the weapon attack
+    protected bool _canAttack = true;
+
     // Start is called before the first frame update
     private void Awake()
     {
@@ -122,18 +131,39 @@ public class PlayerManager: MonoBehaviour
     }
     void Fire()
     {
-        GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
-        Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
-        Destroy(bullet, bulletLifetime);
+        if (_canAttack)
+        {
+            audioManager.PlaySFX(attackSound);
+            GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
+            Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
+            Destroy(bullet, bulletLifetime);
+            _canAttack = false;
+        }    
     }
-    void Start()
-    {
 
+    void UpdateCanAttack()
+    {
+        //if can't attack
+        if (!_canAttack)
+        {
+            //Add time passed since last check
+            _timeSinceAttack += Time.deltaTime;
+
+            //Check if time is past attack rate
+            if (_timeSinceAttack >= _attackRate)
+            {
+                //We can attack
+                _canAttack = true;
+                //Reset time since attack
+                _timeSinceAttack = 0.0f;
+            }
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        UpdateCanAttack();
         UpdateWeaponDisplay();
         UpdateHealthDisplay();
         CheckIfDead();
