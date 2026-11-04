@@ -1,33 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
+using static UnityEngine.GraphicsBuffer;
 
 public class Bullet : MonoBehaviour
 {
     public float _damageValue;
-    private void OnCollisionEnter2D(Collision2D collision)
+    public float speed;
+    private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-            EnemyManager enemy = collision.gameObject.GetComponent<EnemyManager>();
-            enemy.TakeDamage(_damageValue);
+            // enemy.TakeDamage(_damageValue); put the damage logic from the enemy script here
+            Destroy(gameObject);
         }
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
-        {
-            PlayerManager player = collision.gameObject.GetComponent<PlayerManager>();
-            player.TakeDamage(_damageValue);
-        }
-        Destroy(this.gameObject);
     }
-    // Start is called before the first frame update
-    void Start()
+    private void Update()
     {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
+        transform.Translate(Vector3.forward * speed * Time.deltaTime);
     }
 }

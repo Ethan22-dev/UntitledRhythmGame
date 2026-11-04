@@ -32,6 +32,9 @@ public class PlayerManager: MonoBehaviour
     public GameObject _weaponObjInHand = null;
     public GunManager _weaponInHand = null;
     private bool _firing = false;
+    public GameObject bulletPrefab;
+    public GameObject bulletSpawnPoint;
+    public float bulletLifetime;
     // Start is called before the first frame update
     private void Awake()
     {
@@ -83,6 +86,10 @@ public class PlayerManager: MonoBehaviour
         }
         _lastHoldVal = _isHoldingWeapon;
     }
+    public void OnFire()
+    {
+        _firing = true;
+    }
     private void UpdateHealthDisplay()
     {
         if (_playerHealthDisp != null)
@@ -113,6 +120,12 @@ public class PlayerManager: MonoBehaviour
             _weaponInHand.Attack();
         }
     }
+    void Fire()
+    {
+        GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
+        Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
+        Destroy(bullet, bulletLifetime);
+    }
     void Start()
     {
 
@@ -124,9 +137,9 @@ public class PlayerManager: MonoBehaviour
         UpdateWeaponDisplay();
         UpdateHealthDisplay();
         CheckIfDead();
-        if (_firing)
+        if (Input.GetMouseButtonDown(0))
         {
-            FireWeapon();
+            Fire();
         }
     }
    
