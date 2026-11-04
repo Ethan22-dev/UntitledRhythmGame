@@ -8,30 +8,25 @@ using UnityEngine.InputSystem;
 public class PlayerManager: MonoBehaviour
 {
     public Rigidbody Rigidbody;
-    private PlayerInput _PlayerInput;
-    private string _currentControlScheme;
-    public string _mouseInputName = "MouseKey";
-    public string _controllerInputName = "Controller";
-    bool _usingMouseInput = true;
-    public GameObject _player;
-    public GameObject _deadBody;
-    public GameObject _weaponArms;
-    public GameObject _noWeaponArms;
-    public Text _playerHealthDisp;
-    public float _maxHealth = 100.0f;
-    float _currentHealth = 100.0f;
+    private PlayerInput PlayerInput;
+    private string currentControlScheme;
+    public string mouseInputName = "MouseKey";
+    public string controllerInputName = "Controller";
+    bool usingMouseInput = true;
+    public GameObject player;
+    public float maxHealth = 100.0f;
+    float currentHealth = 100.0f;
     [Range(1.0f, 10.0f)]
-    public float _playerSpeed = 10.0f;
-    public bool _isDead = false;
-    public Text _deathMessage;
+    public float playerSpeed = 10.0f;
+    public bool isDead = false;
     public List<GameObject> _weaponPrefabs;
-    public GameObject _weaponParent;
-    public bool _isHoldingWeapon = false;
-    private bool _lastHoldVal = false;
-    private int _currentWeapon = -1;
-    public GameObject _weaponObjInHand = null;
-    public GunManager _weaponInHand = null;
-    private bool _firing = false;
+    public GameObject weaponParent;
+    public bool isHoldingWeapon = false;
+    private bool lastHoldVal = false;
+    private int currentWeapon = -1;
+    public GameObject weaponObjInHand = null;
+    public GunManager weaponInHand = null;
+    private bool firing = false;
     // Start is called before the first frame update
     private void Awake()
     {
@@ -43,74 +38,59 @@ public class PlayerManager: MonoBehaviour
     }
     public void UpdateCurrentControlScheme()
     {
-        if (_PlayerInput != null)
+        if (PlayerInput != null)
         {
-            _currentControlScheme = _PlayerInput.currentControlScheme;
-            if (_currentControlScheme == _mouseInputName)
+            currentControlScheme = PlayerInput.currentControlScheme;
+            if (currentControlScheme == mouseInputName)
             {
-                _usingMouseInput = true;
+                usingMouseInput = true;
                 Debug.Log("Using mouse input");
             }
-            else if (_currentControlScheme == _controllerInputName)
+            else if (currentControlScheme == controllerInputName)
             {
-                _usingMouseInput = false;
+                usingMouseInput = false;
                 Debug.Log("Using controller input");
             }
         }
     }
     public void ResetHealth()
     {
-        _currentHealth = _maxHealth;
+        currentHealth = maxHealth;
     }
     public void TakeDamage(float damage)
     {
-        _currentHealth -= damage;
+        currentHealth -= damage;
     }
     public void Heal(float heal)
     {
-        _currentHealth += heal;
-        if (_currentHealth > _maxHealth)
+        currentHealth += heal;
+        if (currentHealth > maxHealth)
         {
-            _currentHealth = _maxHealth;
+            currentHealth = maxHealth;
         }
     }
     private void UpdateWeaponDisplay()
     {
-        if (_lastHoldVal != _isHoldingWeapon)
-        {
-            _weaponArms.SetActive(_isHoldingWeapon);
-            _noWeaponArms.SetActive(!_isHoldingWeapon);
-        }
-        _lastHoldVal = _isHoldingWeapon;
-    }
-    private void UpdateHealthDisplay()
-    {
-        if (_playerHealthDisp != null)
-        {
-            _playerHealthDisp.text = _currentHealth.ToString();
-        }
+        lastHoldVal = isHoldingWeapon;
     }
     public void CheckIfDead()
     {
-        if (_currentHealth <= 0.0f && !_isDead)
+        if (currentHealth <= 0.0f && !isDead)
         {
-            _currentHealth = 0.0f;
+            currentHealth = 0.0f;
             Die();
         }
     }
     private void Die()
     {
-        _isDead = true;
-        _deathMessage.gameObject.SetActive(true);
-        _deadBody.SetActive(true);
-        _player.SetActive(false);
+        isDead = true;
         Time.timeScale = 0.0f;
     }
     private void FireWeapon()
     {
-        if (_weaponInHand != null)
+        if (weaponInHand != null)
         {
-            _weaponInHand.Attack();
+            weaponInHand.Attack();
         }
     }
     void Start()
@@ -121,10 +101,8 @@ public class PlayerManager: MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        UpdateWeaponDisplay();
-        UpdateHealthDisplay();
         CheckIfDead();
-        if (_firing)
+        if (firing)
         {
             FireWeapon();
         }
@@ -132,76 +110,25 @@ public class PlayerManager: MonoBehaviour
    
     private void MovePlayer(Vector2 movementDir)
     {
-        Rigidbody.linearVelocity = movementDir * (_playerSpeed);
+        Rigidbody.linearVelocity = movementDir * (playerSpeed);
     }
-    private void WeaponInput()
-    {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            CycleWeaponDown();
-        }
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            CycleWeaponUp();
-        }
-    }
-    private void CycleWeaponUp()
-    {
-        if (_currentWeapon == _weaponPrefabs.Count - 1)
-        {
-            UnequipWeapon();
-        }
-        else
-        {
-            EquipWeapon(_currentWeapon + 1);
-        }
-    }
-    private void CycleWeaponDown()
-    {
-        if (_currentWeapon == -1)
-        {
-            EquipWeapon(_weaponPrefabs.Count - 1);
-        }
-        else if (_currentWeapon == 0)
-        {
-            UnequipWeapon();
-        }
-        else
-        {
-            EquipWeapon(_currentWeapon - 1);
-        }
-    }
-    private void UnequipWeapon()
-    {
-        if (_weaponParent.transform.childCount > 0)
-        {
-            Destroy(_weaponParent.transform.GetChild(0).gameObject);
-            _weaponObjInHand = null;
-            _weaponInHand = null;
-        }
-        _currentWeapon = -1;
-        _isHoldingWeapon = false;
-    }
+
+
     private void EquipWeapon(int num)
     {
-        if (_currentWeapon != num)
+        if (currentWeapon != num)
         {
-            UnequipWeapon();
-            _isHoldingWeapon = true;
-            if (num < _weaponPrefabs.Count)
-            {
-                _weaponObjInHand = Instantiate(_weaponPrefabs[num], _weaponParent.transform);
-                _weaponInHand = _weaponObjInHand.GetComponent<GunManager>();
-            }
+            isHoldingWeapon = true;
+            weaponInHand = weaponObjInHand.GetComponent<GunManager>();
         }
-        _currentWeapon = num;
+        currentWeapon = num;
     }
     private void AimPlayer(Vector2 aimPos)
     {
         Vector2 lookAtDir;
-        if (_usingMouseInput)
+        if (usingMouseInput)
         {
-            Vector3 playerScreenPoint = Camera.main.WorldToScreenPoint(_player.transform.position);
+            Vector3 playerScreenPoint = Camera.main.WorldToScreenPoint(player.transform.position);
             lookAtDir = aimPos - new Vector2(playerScreenPoint.x, playerScreenPoint.y);
         }
         else
@@ -209,6 +136,6 @@ public class PlayerManager: MonoBehaviour
             lookAtDir = aimPos;
         }
         float angle = Mathf.Atan2(-lookAtDir.x, lookAtDir.y) * Mathf.Rad2Deg;
-        _player.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        player.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
     }
 }

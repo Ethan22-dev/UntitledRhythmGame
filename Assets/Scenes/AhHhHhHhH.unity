@@ -615,7 +615,6 @@ GameObject:
   - component: {fileID: 1532888626}
   - component: {fileID: 1532888627}
   - component: {fileID: 1532888629}
-  - component: {fileID: 1532888628}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -777,23 +776,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &1532888628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1532888620}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48b5df7e1a09e0744865abf2be1a01e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunManager
-  OnGunShoot:
-    m_PersistentCalls:
-      m_Calls: []
-  FireCooldown: 0
-  AutomaticFire: 0
 --- !u!114 &1532888629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -806,6 +788,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c968146d1a244544881684c5cbc34611, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  Rigidbody: {fileID: 1532888627}
+  _mouseInputName: MouseKey
+  _controllerInputName: Controller
+  _player: {fileID: 1532888620}
+  _deadBody: {fileID: 0}
+  _weaponArms: {fileID: 0}
+  _noWeaponArms: {fileID: 0}
+  _playerHealthDisp: {fileID: 0}
+  _maxHealth: 100
+  _playerSpeed: 10
+  _isDead: 0
+  _deathMessage: {fileID: 0}
+  _weaponPrefabs:
+  - {fileID: 7784287666753207215, guid: 1a2a3fba1f79ec842b83fce72dbb3558, type: 3}
+  _weaponParent: {fileID: 7784287666753207215, guid: 1a2a3fba1f79ec842b83fce72dbb3558, type: 3}
+  _isHoldingWeapon: 1
+  _weaponObjInHand: {fileID: 0}
+  _weaponInHand: {fileID: 3583290303946335780, guid: 1a2a3fba1f79ec842b83fce72dbb3558, type: 3}
 --- !u!1 &1929162349
 GameObject:
   m_ObjectHideFlags: 0
@@ -818,6 +818,7 @@ GameObject:
   - component: {fileID: 1929162352}
   - component: {fileID: 1929162351}
   - component: {fileID: 1929162350}
+  - component: {fileID: 1929162354}
   m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
@@ -919,6 +920,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1929162354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929162349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c968146d1a244544881684c5cbc34611, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  Rigidbody: {fileID: 1532888627}
+  _mouseInputName: MouseKey
+  _controllerInputName: Controller
+  _player: {fileID: 1532888620}
+  _deadBody: {fileID: 0}
+  _weaponArms: {fileID: 0}
+  _noWeaponArms: {fileID: 0}
+  _playerHealthDisp: {fileID: 0}
+  _maxHealth: 100
+  _playerSpeed: 10
+  _isDead: 0
+  _deathMessage: {fileID: 0}
+  _weaponPrefabs: []
+  _weaponParent: {fileID: 0}
+  _isHoldingWeapon: 0
+  _weaponObjInHand: {fileID: 0}
+  _weaponInHand: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
