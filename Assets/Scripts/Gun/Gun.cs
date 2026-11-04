@@ -28,10 +28,10 @@ public class Gun: GunManager
         GameObject spawnedBullet = Instantiate(_bulletPrefab, _firingPoint.position, _firingPoint.rotation);
         float angle = Random.Range(0.0f, (2 * (_spreadAngle)));
         angle -= _spreadAngle;
-        spawnedBullet.transform.rotation = Quaternion.AngleAxis(_firingPoint.rotation.eulerAngles.z + angle, Vector3.forward);
-        Vector3 direction3D = spawnedBullet.transform.rotation * Vector3.up;
-        Vector2 direction2D = new Vector2(direction3D.x, direction3D.y).normalized;
-        spawnedBullet.GetComponent<Rigidbody2D>().AddForce(direction2D * _bulletSpeed);
+        Vector3 direction = _firingPoint.forward;
+        Rigidbody body = spawnedBullet.GetComponent<Rigidbody>();
+        spawnedBullet.transform.forward = direction;
+        body.AddForce(direction * _bulletSpeed, ForceMode.Impulse);
     }
 
 }

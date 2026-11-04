@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7362637434357137755}
   - component: {fileID: 2402909032935688779}
   - component: {fileID: 5452088618562647681}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 3529957445497863278}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.343, y: -1.19, z: -0.05}
+  m_LocalPosition: {x: -0.34, y: -1, z: 0}
   m_LocalScale: {x: 0.32211632, y: 1.4281219, z: 1.0374458}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -121,7 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6600390736454090219}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155,8 +155,7 @@ GameObject:
   - component: {fileID: 7637039178404569656}
   - component: {fileID: 8238576757412371419}
   - component: {fileID: 3502598835855185244}
-  - component: {fileID: 3583290303946335780}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -172,7 +171,7 @@ Transform:
   m_GameObject: {fileID: 7784287666753207215}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.927, y: -0.82, z: 9.26}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.26330444, y: 0.069308005, z: 0.07506962}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -258,22 +257,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3583290303946335780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7784287666753207215}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0f8b81b1e085124ebed719bd0bf8748, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gun
-  _attackSound: {fileID: 0}
-  _attackRate: 0
-  _bulletPrefab: {fileID: 7784287666753207215}
-  _firingPoint: {fileID: 6600390736454090219}
-  _numBullets: 1
-  _spreadAngle: 0
-  _bulletSpeed: 15
