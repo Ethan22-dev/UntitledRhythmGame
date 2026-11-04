@@ -3,11 +3,11 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using System.Collections;
 using DG.Tweening;
-using Unity.Content;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private Image fadeImage;
+    [SerializeField] private GameObject levelSelectPanel;
 
     [Header("Tween Params")]
     [SerializeField] private CanvasGroup canvas;
@@ -83,6 +83,16 @@ public class UIManager : MonoBehaviour
         rectTransform.transform.localPosition = new Vector3(0f, 0f, 0f);
         rectTransform.DOAnchorPos(new Vector2(0f, -1500f), fadeTime, false).SetEase(Ease.InOutQuint);
         canvas.DOFade(1, fadeTime);
+    }
+
+    public void LoadLevelSelect()
+    {
+        levelSelectPanel.transform.DOMove(new Vector2(960, 540), 1);
+    }
+
+    public void LevelSelectBack()
+    {
+        levelSelectPanel.transform.DOMove(new Vector2(960, 2000), 1);
     }
 
     private void Start()
