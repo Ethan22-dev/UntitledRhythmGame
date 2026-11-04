@@ -272,8 +272,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   _attackSound: {fileID: 0}
   _attackRate: 0
-  _bulletPrefab: {fileID: 7784287666753207215}
+  _bulletPrefab: {fileID: 6248192313626787462, guid: 32941da5527c4ff4094fbd2d4f5736e1, type: 3}
   _firingPoint: {fileID: 6600390736454090219}
-  _numBullets: 1
+  _numBullets: 100
   _spreadAngle: 0
   _bulletSpeed: 15
