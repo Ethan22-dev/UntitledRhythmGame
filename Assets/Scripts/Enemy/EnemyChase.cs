@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using System.Collections;
 
 public enum EnemyState { Patrol, Chase, Attack }
 
@@ -19,6 +20,22 @@ public class EnemyChase : MonoBehaviour
     [SerializeField] private float waitTimer;
 
     private int currentPatrolIndex = 0;
+
+    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private GameObject bulletSpawnPoint;
+    [SerializeField] private float bulletLifetime;
+    //Rate of attack for weapon
+    [SerializeField] private float attackRate;
+    //Time since last attack
+    protected float timeSinceAttack = 0.0f;
+    //Can the weapon attack
+    protected bool canAttack = true;
+
+    IEnumerator EnemyAttack()
+    {
+        Fire();
+        yield return new WaitForSeconds(attackRate);
+    }
 
     void PatrolLogic()
     {
@@ -40,6 +57,45 @@ public class EnemyChase : MonoBehaviour
         }
     }
 
+    void UpdateCanAttack()
+    {
+        //if can't attack
+        if (!canAttack)
+        {
+            //Add time passed since last check
+            timeSinceAttack += Time.deltaTime;
+
+            //Check if time is past attack rate
+            if (timeSinceAttack >= attackRate)
+            {
+                //We can attack
+                canAttack = true;
+                //Reset time since attack
+                timeSinceAttack = 0.0f;
+            }
+        }
+    }
+
+    void Fire()
+    {
+        if (canAttack)
+        {
+            GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
+            Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
+            Destroy(bullet, bulletLifetime);
+            canAttack = false;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Bullet"))
+        {
+            // enemy.TakeDamage(_damageValue); put the damage logic from the enemy script here
+            Destroy(gameObject);
+        }
+    }
+
     void Start()
     {
         if (patrolPoints.Length > 0)
@@ -51,6 +107,8 @@ public class EnemyChase : MonoBehaviour
     void Update()
     {
         float dist = Vector3.Distance(transform.position, player.position);
+
+        UpdateCanAttack();
 
         //Finite state machine logic
         switch (currentState)
@@ -76,7 +134,7 @@ public class EnemyChase : MonoBehaviour
             case EnemyState.Attack:
                 agent.isStopped = true;
                 transform.LookAt(player);
-
+                StartCoroutine(EnemyAttack());
                 if (dist > attackDistance)
                     currentState = EnemyState.Chase;
                 break;

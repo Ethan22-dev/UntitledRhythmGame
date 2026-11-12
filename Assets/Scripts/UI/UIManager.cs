@@ -6,6 +6,7 @@ using DG.Tweening;
 
 public class UIManager : MonoBehaviour
 {
+    [Header("Images")]
     [SerializeField] private Image fadeImage;
     [SerializeField] private GameObject levelSelectPanel;
 

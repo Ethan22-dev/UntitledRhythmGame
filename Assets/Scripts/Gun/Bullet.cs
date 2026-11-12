@@ -2,17 +2,8 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public float _damageValue;
-    public float speed;
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            // enemy.TakeDamage(_damageValue); put the damage logic from the enemy script here
-            Destroy(collision.gameObject);
-        }
-    }
+    [SerializeField] private float damageValue;
+    [SerializeField] private float speed;
 
     private void Update()
     {

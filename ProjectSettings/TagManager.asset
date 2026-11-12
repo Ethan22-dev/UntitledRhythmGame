@@ -7,6 +7,8 @@ TagManager:
   - HitTracker
   - floor
   - Enemy
+  - Bullet
+  - EnemyBullet
   layers:
   - Default
   - TransparentFX
