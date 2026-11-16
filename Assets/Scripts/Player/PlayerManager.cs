@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using System.Collections;
 
 public class PlayerManager: MonoBehaviour
 {
@@ -12,8 +13,36 @@ public class PlayerManager: MonoBehaviour
     public AudioManager audioManager;
     public AudioClip attackSound;
     public float attackRate;
+    public float comboRate;
     protected float timeSinceAttack = 0.0f;
     protected bool canAttack = true;
+    protected bool canCombo = false;
+
+    public KeyCode lightKey = KeyCode.Mouse0;
+    public KeyCode heavyKey = KeyCode.Mouse1;
+
+    public Transform target;
+    public bool attacking = false;
+
+    public Vector3 offset = new Vector3(1, 0, 1);
+
+    IEnumerator ComboCheck()
+    {
+        canCombo = true;
+
+        yield return new WaitForSeconds(comboRate);
+
+        canCombo = false;
+    }
+
+    IEnumerator CheckIfAttacking()
+    {
+        attacking = true;
+
+        yield return new WaitForSeconds(0.5f);
+
+        attacking = false;
+    }
 
     private void UpdateHealthDisplay()
     {
@@ -31,46 +60,80 @@ public class PlayerManager: MonoBehaviour
         }
     }
 
-    void Fire()
+    void Attack()
     {
-        if (canAttack)
+        if (canAttack && Input.GetKeyDown(lightKey))
         {
             audioManager.PlaySFX(attackSound);
             GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
             Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
             Destroy(bullet, bulletLifetime);
             canAttack = false;
-        }    
+            Debug.Log("Light Attack Executed!");
+            StartCoroutine(ComboCheck());
+            StartCoroutine(CheckIfAttacking());
+        }
+
+        if (canAttack && Input.GetKeyDown(heavyKey))
+        {
+            audioManager.PlaySFX(attackSound);
+            GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
+            Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
+            Destroy(bullet, bulletLifetime);
+            canAttack = false;
+            Debug.Log("Heavy Attack Executed!");
+            StartCoroutine(CheckIfAttacking());
+        }
+
+        if (canCombo && Input.GetKeyDown(heavyKey))
+        {
+            Debug.Log("Combo Executed!");
+            canCombo = false;
+            StartCoroutine(CheckIfAttacking());
+        }
     }
 
     void UpdateCanAttack()
     {
-        //if can't attack
-        if (!canAttack)
-        {
-            //Add time passed since last check
-            timeSinceAttack += Time.deltaTime;
-
-            //Check if time is past attack rate
-            if (timeSinceAttack >= attackRate)
+        
+        if (!canAttack) //if can't attack
+        { 
+            timeSinceAttack += Time.deltaTime; //Add time passed since last check
+            
+            if (timeSinceAttack >= attackRate) //Check if time is past attack rate
             {
-                //We can attack
-                canAttack = true;
-                //Reset time since attack
-                timeSinceAttack = 0.0f;
+                canAttack = true; //We can attack
+                timeSinceAttack = 0.0f; //Reset time since attack
             }
         }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("EnemyBullet"))
+        if (collision.gameObject.CompareTag("EnemyBullet")) //Player takes 10 damage when hit by enemy projectile
         {
-            // enemy.TakeDamage(_damageValue); put the damage logic from the enemy script here
             Debug.Log("Player Hit!");
             currentHealth -= 10;
             Destroy(collision.gameObject);
         }
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            target = other.gameObject.transform;
+
+            if (attacking)
+            {
+                gameObject.transform.position = target.position - offset;
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        target = null;
     }
 
     void Update()
@@ -78,9 +141,6 @@ public class PlayerManager: MonoBehaviour
         UpdateCanAttack();
         UpdateHealthDisplay();
         CheckIfDead();
-        if (Input.GetMouseButtonDown(0))
-        {
-            Fire();
-        }
+        Attack();
     }
 }
