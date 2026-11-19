@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     public float cooldown = 5f;
     public float rotationSpeed;
     private float cooldownTimer = 0f;
+    public float rotationSpeed = 100f;
     bool isGrounded = true;
 
     private void OnEnable()
@@ -35,6 +36,10 @@ public class PlayerMovement : MonoBehaviour
     {
         float horizontal = moveAction.ReadValue<Vector2>().x;
         float vertical = moveAction.ReadValue<Vector2>().y;
+        float mouseX = Mouse.current.delta.x.ReadValue();
+        float mouseY = Mouse.current.delta.y.ReadValue();
+
+        transform.Rotate(Vector3.up, mouseX * Time.deltaTime * rotationSpeed);
 
 
         Vector3 movement = new Vector3(horizontal, 0f, vertical);
@@ -70,5 +75,10 @@ public class PlayerMovement : MonoBehaviour
         {
             isGrounded = true;
         }
+    }
+
+    private void handleRotation()
+    {
+        
     }
 }
