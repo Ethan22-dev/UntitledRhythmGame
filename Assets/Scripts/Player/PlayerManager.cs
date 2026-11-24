@@ -24,9 +24,11 @@ public class PlayerManager: MonoBehaviour
     public Transform target;
     public bool attacking = false;
 
-    public Vector3 offset = new Vector3(1, 0, 1);
+    private Vector3 offset = new Vector3(1, 0, 1);
 
-    IEnumerator ComboCheck()
+    public UIManager uIManager;
+
+    IEnumerator ComboCheck() //Check if the player can combo off their last attack
     {
         canCombo = true;
 
@@ -35,7 +37,7 @@ public class PlayerManager: MonoBehaviour
         canCombo = false;
     }
 
-    IEnumerator CheckIfAttacking()
+    IEnumerator CheckIfAttacking() //Check if player is attacking when in range of an enemy
     {
         attacking = true;
 
@@ -44,14 +46,14 @@ public class PlayerManager: MonoBehaviour
         attacking = false;
     }
 
-    private void UpdateHealthDisplay()
+    private void UpdateHealthDisplay() //Displays the player's current health value
     {
         if (playerHealthText != null)
         {
             playerHealthText.text = currentHealth.ToString();
         }
     }
-    public void CheckIfDead()
+    public void CheckIfDead() //Check if the player's health is 0
     {
         if (currentHealth <= 0.0f)
         {
@@ -93,7 +95,7 @@ public class PlayerManager: MonoBehaviour
         }
     }
 
-    void UpdateCanAttack()
+    void UpdateCanAttack() //Check if the player can attack
     {
         
         if (!canAttack) //if can't attack
@@ -120,7 +122,7 @@ public class PlayerManager: MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Enemy")) //Player jumps to nearest enemy when attacking one within range of the trigger
         {
             target = other.gameObject.transform;
 
@@ -138,9 +140,12 @@ public class PlayerManager: MonoBehaviour
 
     void Update()
     {
-        UpdateCanAttack();
-        UpdateHealthDisplay();
-        CheckIfDead();
-        Attack();
+        if (uIManager.gamePaused == false)
+        {
+            UpdateCanAttack();
+            UpdateHealthDisplay();
+            CheckIfDead();
+            Attack();
+        }
     }
 }
