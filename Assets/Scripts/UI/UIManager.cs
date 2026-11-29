@@ -17,6 +17,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private RectTransform levelSelectPanel;
     [SerializeField] private RectTransform pauseMenu;
     [SerializeField] private RectTransform infoPanel;
+    [SerializeField] private RectTransform weaponGuide;
     [SerializeField] private RectTransform[] comboGuideButtons;
 
     [Header("Tween Params")]
@@ -69,7 +70,12 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    public void LoadGame() //Loads main scene
+    public void LoadGame() //Loads hallway scene
+    {
+        FadeAndLoad("Hallway", 2);
+    }
+
+    public void LoadMusicRoom() //Loads music room scene
     {
         FadeAndLoad("Game", 2);
     }
@@ -77,6 +83,23 @@ public class UIManager : MonoBehaviour
     public void QuitGame() //Closes game
     {
         Application.Quit();
+    }
+
+    public void LoadCredits() //Opens the credits panel with a bounce animation
+    {
+        canvas.gameObject.SetActive(true);
+        canvas.alpha = 0.0f;
+        rectTransform.transform.localPosition = new Vector3(0f, -1000f, 0f);
+        rectTransform.DOAnchorPos(new Vector2(0f, 0f), fadeTime, false).SetEase(Ease.OutElastic);
+        canvas.DOFade(1, fadeTime);
+    }
+
+    public void CloseCredits() //Closes the credits panel with a fade efcet
+    {
+        canvas.alpha = 0.0f;
+        rectTransform.transform.localPosition = new Vector3(0f, 0f, 0f);
+        rectTransform.DOAnchorPos(new Vector2(0f, -1500f), fadeTime, false).SetEase(Ease.InOutElastic);
+        canvas.DOFade(1, fadeTime);
     }
 
     public void LoadLevelSelect() //Opens the level select panel with a slide animation
@@ -119,49 +142,24 @@ public class UIManager : MonoBehaviour
 
     IEnumerator LoadComboGuides() //Opens combo guide menu with a slide animation
     {
-        comboGuideButtons[0].transform.DOMove(new Vector2(960, 1080), 1, false).SetEase(Ease.InOutCirc);
+        gamePaused = true;
+        Time.timeScale = 0f;
 
-        yield return new WaitForSeconds(0.1f);
+        comboGuideButtons[0].transform.DOMove(new Vector2(480, 1080), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
 
-        comboGuideButtons[1].transform.DOMove(new Vector2(960, 540), 1, false).SetEase(Ease.InOutCirc);
+        yield return new WaitForSecondsRealtime(0.1f);
 
-        yield return new WaitForSeconds(0.1f);
+        comboGuideButtons[1].transform.DOMove(new Vector2(480, 540), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
 
-        comboGuideButtons[2].transform.DOMove(new Vector2(960, 0), 1, false).SetEase(Ease.InOutCirc);
+        yield return new WaitForSecondsRealtime(0.1f);
+
+        comboGuideButtons[2].transform.DOMove(new Vector2(480, 0), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
     }
 
-    public void LoadCredits() //Opens the credits panel with a bounce animation
+    public void LoadWeaponGuide()
     {
-        canvas.gameObject.SetActive(true);
-        canvas.alpha = 0.0f;
-        rectTransform.transform.localPosition = new Vector3(0f, -1000f, 0f);
-        rectTransform.DOAnchorPos(new Vector2(0f, 0f), fadeTime, false).SetEase(Ease.OutElastic);
-        canvas.DOFade(1, fadeTime);
+        weaponGuide.DOMove(new Vector2(1920, 540), 1, false).SetEase(Ease.InSine).SetUpdate(true);
     }
-
-    public void CloseCredits() //Closes the credits panel with a fade efcet
-    {
-        canvas.alpha = 0.0f;
-        rectTransform.transform.localPosition = new Vector3(0f, 0f, 0f);
-        rectTransform.DOAnchorPos(new Vector2(0f, -1500f), fadeTime, false).SetEase(Ease.InOutElastic);
-        canvas.DOFade(1, fadeTime);
-    }
-
-    /*private void Awake() //Prevents more than one instance of this object
-    {
-        if (instance != null)
-        {
-            if (this != instance)
-            {
-                Destroy(gameObject);
-            }
-        }
-        else
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-    }*/
 
     private void Start()
     {

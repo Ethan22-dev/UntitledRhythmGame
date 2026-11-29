@@ -4,11 +4,12 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - HitTracker
   - floor
   - Enemy
   - Bullet
   - EnemyBullet
+  - Door
+  - PlayerAttack
   layers:
   - Default
   - TransparentFX

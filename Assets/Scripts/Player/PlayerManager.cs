@@ -17,6 +17,12 @@ public class PlayerManager: MonoBehaviour
     protected float timeSinceAttack = 0.0f;
     protected bool canAttack = true;
     protected bool canCombo = false;
+    protected bool canCombo2 = false;
+    protected bool canCombo3 = false;
+    public GameObject attack1;
+    public GameObject attack2;
+    public GameObject attack3;
+    public GameObject aoeAttack;
 
     public KeyCode lightKey = KeyCode.Mouse0;
     public KeyCode heavyKey = KeyCode.Mouse1;
@@ -24,17 +30,83 @@ public class PlayerManager: MonoBehaviour
     public Transform target;
     public bool attacking = false;
 
-    private Vector3 offset = new Vector3(1, 0, 1);
+    private Vector3 offset = new Vector3(1, -0.5f, 1);
 
     public UIManager uIManager;
 
-    IEnumerator ComboCheck() //Check if the player can combo off their last attack
+    IEnumerator UpdateCanAttack()
+    {
+        canAttack = false;
+
+        yield return new WaitForSeconds(attackRate);
+
+        canAttack = true;
+    }
+
+    IEnumerator UpdateCanCombo() //Check if the player can combo off their last attack
     {
         canCombo = true;
 
         yield return new WaitForSeconds(comboRate);
 
         canCombo = false;
+    }
+
+    IEnumerator UpdateCanCombo2() //Check if the player can combo off their last attack
+    {
+        canCombo2 = true;
+
+        yield return new WaitForSeconds(comboRate);
+
+        canCombo2 = false;
+    }
+
+    IEnumerator UpdateCanCombo3() //Check if the player can combo off their last attack
+    {
+        canCombo3 = true;
+
+        yield return new WaitForSeconds(comboRate);
+
+        canCombo3 = false;
+    }
+
+    IEnumerator Attack1()
+    {
+        attack1.gameObject.SetActive(true);
+        attack1.transform.localScale = new Vector3(0.5f, 0, 0.5f);
+        yield return new WaitForSeconds(0.1f);
+        attack1.transform.localScale = Vector3.zero;
+        attack1.gameObject.SetActive(false);
+        StartCoroutine(UpdateCanCombo());
+    }
+
+    IEnumerator Attack2()
+    {
+        attack2.gameObject.SetActive(true);
+        attack2.transform.localScale = new Vector3(0.5f, 0, 0.5f);
+        yield return new WaitForSeconds(0.1f);
+        attack2.transform.localScale = Vector3.zero;
+        attack2.gameObject.SetActive(false);
+        StartCoroutine(UpdateCanCombo2());
+    }
+
+    IEnumerator Attack3()
+    {
+        attack3.gameObject.SetActive(true);
+        attack3.transform.localScale = new Vector3(0.5f, 0, 0.5f);
+        yield return new WaitForSeconds(0.1f);
+        attack3.transform.localScale = Vector3.zero;
+        attack3.gameObject.SetActive(false);
+        StartCoroutine(UpdateCanCombo3());
+    }
+
+    IEnumerator AoEAttack()
+    {
+        aoeAttack.gameObject.SetActive(true);
+        aoeAttack.transform.localScale = Vector3.one;
+        yield return new WaitForSeconds(0.1f);
+        aoeAttack.transform.localScale = Vector3.zero;
+        aoeAttack.gameObject.SetActive(false);
     }
 
     IEnumerator CheckIfAttacking() //Check if player is attacking when in range of an enemy
@@ -53,6 +125,7 @@ public class PlayerManager: MonoBehaviour
             playerHealthText.text = currentHealth.ToString();
         }
     }
+
     public void CheckIfDead() //Check if the player's health is 0
     {
         if (currentHealth <= 0.0f)
@@ -66,47 +139,35 @@ public class PlayerManager: MonoBehaviour
     {
         if (canAttack && Input.GetKeyDown(lightKey))
         {
-            audioManager.PlaySFX(attackSound);
+            /*audioManager.PlaySFX(attackSound);
             GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
             Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
-            Destroy(bullet, bulletLifetime);
-            canAttack = false;
-            Debug.Log("Light Attack Executed!");
-            StartCoroutine(ComboCheck());
+            Destroy(bullet, bulletLifetime);*/
+            Debug.Log("Attack 1 Executed!");
+            StartCoroutine(UpdateCanAttack());
             StartCoroutine(CheckIfAttacking());
+            StartCoroutine(Attack1());
         }
-
-        if (canAttack && Input.GetKeyDown(heavyKey))
+        else if (canCombo && Input.GetKeyDown(lightKey))
         {
-            audioManager.PlaySFX(attackSound);
-            GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
-            Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
-            Destroy(bullet, bulletLifetime);
-            canAttack = false;
-            Debug.Log("Heavy Attack Executed!");
+            Debug.Log("Combo Attack Executed!");
             StartCoroutine(CheckIfAttacking());
-        }
-
-        if (canCombo && Input.GetKeyDown(heavyKey))
-        {
-            Debug.Log("Combo Executed!");
+            StartCoroutine(Attack2());
             canCombo = false;
-            StartCoroutine(CheckIfAttacking());
         }
-    }
-
-    void UpdateCanAttack() //Check if the player can attack
-    {
-        
-        if (!canAttack) //if can't attack
-        { 
-            timeSinceAttack += Time.deltaTime; //Add time passed since last check
-            
-            if (timeSinceAttack >= attackRate) //Check if time is past attack rate
-            {
-                canAttack = true; //We can attack
-                timeSinceAttack = 0.0f; //Reset time since attack
-            }
+        else if (canCombo2 && Input.GetKeyDown(lightKey))
+        {
+            Debug.Log("Combo Attack 2 Executed!");
+            StartCoroutine(CheckIfAttacking());
+            StartCoroutine(Attack3());
+            canCombo2 = false;
+        }
+        else if (canCombo3 && Input.GetKeyDown(heavyKey))
+        {
+            Debug.Log("Combo Attack 3 Executed!");
+            StartCoroutine(CheckIfAttacking());
+            StartCoroutine(AoEAttack());
+            canCombo3 = false;
         }
     }
 
@@ -117,6 +178,11 @@ public class PlayerManager: MonoBehaviour
             Debug.Log("Player Hit!");
             currentHealth -= 10;
             Destroy(collision.gameObject);
+        }
+
+        if (collision.gameObject.CompareTag("Door"))
+        {
+            uIManager.LoadMusicRoom();
         }
     }
 
@@ -142,7 +208,6 @@ public class PlayerManager: MonoBehaviour
     {
         if (uIManager.gamePaused == false)
         {
-            UpdateCanAttack();
             UpdateHealthDisplay();
             CheckIfDead();
             Attack();

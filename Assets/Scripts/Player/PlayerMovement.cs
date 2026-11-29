@@ -13,7 +13,6 @@ public class PlayerMovement : MonoBehaviour
     public float jumpForce = 5f;
     //public float dashForce = 10f;
     public float cooldown = 5f;
-    public float rotationSpeed;
     private float cooldownTimer = 0f;
     bool isGrounded = true;
 

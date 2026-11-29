@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using UnityEditor.ShaderGraph.Internal;
 
 public enum EnemyState { Patrol, Chase, Attack }
 
@@ -30,6 +31,7 @@ public class EnemyChase : MonoBehaviour
     protected float timeSinceAttack = 0.0f;
     //Can the weapon attack
     protected bool canAttack = true;
+    private float currentHealth = 100.0f;
 
     IEnumerator EnemyAttack()
     {
@@ -87,12 +89,20 @@ public class EnemyChase : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
+    public void CheckIfDead() //Check if health is 0
     {
-        if (collision.gameObject.CompareTag("Bullet"))
+        if (currentHealth <= 0.0f)
         {
-            // enemy.TakeDamage(_damageValue); put the damage logic from the enemy script here
-            Destroy(gameObject);
+            gameObject.SetActive(false);
+            Debug.Log("Enemy Dead!");
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("PlayerAttack"))
+        {
+            currentHealth -= 10.0f;
         }
     }
 
@@ -109,6 +119,7 @@ public class EnemyChase : MonoBehaviour
         float dist = Vector3.Distance(transform.position, player.position);
 
         UpdateCanAttack();
+        CheckIfDead();
 
         //Finite state machine logic
         switch (currentState)
