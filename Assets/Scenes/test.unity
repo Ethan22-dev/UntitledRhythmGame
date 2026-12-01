@@ -605,6 +605,8 @@ MonoBehaviour:
   moveSpeed: 5
   jumpForce: 5
   dashForce: 5
+  cooldown: 5
+  rotationSpeed: 50
 --- !u!54 &2005733116
 Rigidbody:
   m_ObjectHideFlags: 0
