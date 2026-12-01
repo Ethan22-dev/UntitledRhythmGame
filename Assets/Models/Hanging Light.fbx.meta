@@ -3,9 +3,24 @@ guid: 455439a7da21bc74ab5e7eeb132d893c
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Default Light
+    second: {fileID: 2100000, guid: 6d4c6b784d764ed42906712bcab2cd77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Light Balb
+    second: {fileID: 2100000, guid: ce317d77e7b4b4341b10196dd49ed17b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: No Name
+    second: {fileID: 2100000, guid: 6d4c6b784d764ed42906712bcab2cd77, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1
