@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
 
     private InputAction moveAction;
     private InputAction jumpAction;
+    private InputAction lookAction;
     //private InputAction dashAction;
 
     public float moveSpeed = 16f;
@@ -26,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     {
         moveAction = inputActions.FindAction("Move");
         jumpAction = inputActions.FindAction("Jump");
+        lookAction = inputActions.FindAction("Look");
         //dashAction = inputActions.FindAction("dash");
 
         cooldownTimer = cooldown;
@@ -35,8 +37,8 @@ public class PlayerMovement : MonoBehaviour
     {
         float horizontal = moveAction.ReadValue<Vector2>().x;
         float vertical = moveAction.ReadValue<Vector2>().y;
-        float mouseX = Mouse.current.delta.x.ReadValue();
-        float mouseY = Mouse.current.delta.y.ReadValue();
+        float mouseX = lookAction.ReadValue<Vector2>().x;
+        float mouseY = lookAction.ReadValue<Vector2>().y;
 
         transform.Rotate(Vector3.up, mouseX * Time.deltaTime * rotationSpeed);
 
