@@ -43,7 +43,7 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 movement = new Vector3(horizontal, 0f, vertical);
 
-        transform.Translate(movement * moveSpeed * Time.deltaTime, Space.World);
+        transform.Translate(movement * moveSpeed * Time.deltaTime, Space.Self);
 
         if (jumpAction.triggered && isGrounded)
         {
