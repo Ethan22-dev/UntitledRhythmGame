@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 7046b6b421a490241921dee5f2d98a43, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: d1e4be6c766f06748a0f402119e66df7, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: adba2c7bafea6bd49a819042efd5d9c8, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5040445565528371424, guid: 8479c02d6816eb148aa2d80401c56fb9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 6070772636902261333, guid: 8479c02d6816eb148aa2d80401c56fb9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
