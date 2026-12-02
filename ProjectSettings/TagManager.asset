@@ -4,9 +4,14 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - HitTracker
-  - floor
   - Enemy
+  - Bullet
+  - EnemyBullet
+  - Door
+  - PlayerAttack
+  - Ring
+  - Floor
+  - CombatArea
   layers:
   - Default
   - TransparentFX
@@ -15,7 +20,7 @@ TagManager:
   - Water
   - UI
   - Projectiles
-  - 
+  - EnemyProjectiles
   - 
   - 
   - 
