@@ -156,9 +156,30 @@ public class UIManager : MonoBehaviour
         comboGuideButtons[2].transform.DOMove(new Vector2(480, 0), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
     }
 
-    public void LoadWeaponGuide()
+    IEnumerator CloseComboGuides() //Opens combo guide menu with a slide animation
+    {
+        gamePaused = false;
+        Time.timeScale = 1f;
+
+        comboGuideButtons[0].transform.DOMove(new Vector2(-480, 1080), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
+
+        yield return new WaitForSecondsRealtime(0.1f);
+
+        comboGuideButtons[1].transform.DOMove(new Vector2(-480, 540), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
+
+        yield return new WaitForSecondsRealtime(0.1f);
+
+        comboGuideButtons[2].transform.DOMove(new Vector2(-480, 0), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
+    }
+
+    public void LoadWeaponGuide() //Opens weapon guide menu with a slide animation
     {
         weaponGuide.DOMove(new Vector2(1920, 540), 1, false).SetEase(Ease.InSine).SetUpdate(true);
+    }
+
+    public void CloseWeaponGuide() //Closes weapon guide menu with a slide animation
+    {
+        weaponGuide.DOMove(new Vector2(1920, 1620), 1, false).SetEase(Ease.OutSine).SetUpdate(true);
     }
 
     private void Start()
@@ -173,6 +194,11 @@ public class UIManager : MonoBehaviour
         if (Input.GetKeyDown(comboGuideKey) && !gamePaused)
         {
             StartCoroutine(LoadComboGuides());
+        }
+        else if (Input.GetKeyDown(comboGuideKey) && gamePaused)
+        {
+            StartCoroutine(CloseComboGuides());
+            CloseWeaponGuide();
         }
     }
 }

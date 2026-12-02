@@ -11,9 +11,13 @@ public class PlayerManager: MonoBehaviour
     public GameObject bulletSpawnPoint;
     public float bulletLifetime;
     public AudioManager audioManager;
-    public AudioClip attackSound;
+    public AudioClip attackSound1;
+    public AudioClip attackSound2;
+    public AudioClip attackSound3;
+    public AudioClip attackSound4;
     public float attackRate;
     public float comboRate;
+    public float waitTime = 0.3f;
     protected float timeSinceAttack = 0.0f;
     protected bool canAttack = true;
     protected bool canCombo = false;
@@ -30,11 +34,11 @@ public class PlayerManager: MonoBehaviour
     public Transform target;
     public bool attacking = false;
 
-    private Vector3 offset = new Vector3(1, -0.5f, 1);
+    private Vector3 offset = new Vector3(1, 0.5f, 1);
 
     public UIManager uIManager;
 
-    IEnumerator UpdateCanAttack()
+    IEnumerator UpdateCanAttack() //Check if the player is able to attack
     {
         canAttack = false;
 
@@ -72,9 +76,10 @@ public class PlayerManager: MonoBehaviour
 
     IEnumerator Attack1()
     {
+        audioManager.PlaySFX(attackSound1);
         attack1.gameObject.SetActive(true);
         attack1.transform.localScale = new Vector3(0.5f, 0, 0.5f);
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(waitTime);
         attack1.transform.localScale = Vector3.zero;
         attack1.gameObject.SetActive(false);
         StartCoroutine(UpdateCanCombo());
@@ -82,9 +87,10 @@ public class PlayerManager: MonoBehaviour
 
     IEnumerator Attack2()
     {
+        audioManager.PlaySFX(attackSound2);
         attack2.gameObject.SetActive(true);
         attack2.transform.localScale = new Vector3(0.5f, 0, 0.5f);
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(waitTime);
         attack2.transform.localScale = Vector3.zero;
         attack2.gameObject.SetActive(false);
         StartCoroutine(UpdateCanCombo2());
@@ -92,9 +98,10 @@ public class PlayerManager: MonoBehaviour
 
     IEnumerator Attack3()
     {
+        audioManager.PlaySFX(attackSound3);
         attack3.gameObject.SetActive(true);
         attack3.transform.localScale = new Vector3(0.5f, 0, 0.5f);
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(waitTime);
         attack3.transform.localScale = Vector3.zero;
         attack3.gameObject.SetActive(false);
         StartCoroutine(UpdateCanCombo3());
@@ -102,9 +109,10 @@ public class PlayerManager: MonoBehaviour
 
     IEnumerator AoEAttack()
     {
+        audioManager.PlaySFX(attackSound4);
         aoeAttack.gameObject.SetActive(true);
         aoeAttack.transform.localScale = Vector3.one;
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(waitTime);
         aoeAttack.transform.localScale = Vector3.zero;
         aoeAttack.gameObject.SetActive(false);
     }
@@ -135,14 +143,10 @@ public class PlayerManager: MonoBehaviour
         }
     }
 
-    void Attack()
+    void Attack() //Basic combo attack
     {
         if (canAttack && Input.GetKeyDown(lightKey))
         {
-            /*audioManager.PlaySFX(attackSound);
-            GameObject bullet = Instantiate(bulletPrefab, bulletSpawnPoint.transform.position, bulletSpawnPoint.transform.rotation);
-            Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
-            Destroy(bullet, bulletLifetime);*/
             Debug.Log("Attack 1 Executed!");
             StartCoroutine(UpdateCanAttack());
             StartCoroutine(CheckIfAttacking());
@@ -182,7 +186,7 @@ public class PlayerManager: MonoBehaviour
 
         if (collision.gameObject.CompareTag("Door"))
         {
-            uIManager.LoadMusicRoom();
+            uIManager.LoadGame();
         }
     }
 
@@ -199,7 +203,7 @@ public class PlayerManager: MonoBehaviour
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    private void OnTriggerExit(Collider other) //Player will not jump to a target if none are in range of the trigger
     {
         target = null;
     }

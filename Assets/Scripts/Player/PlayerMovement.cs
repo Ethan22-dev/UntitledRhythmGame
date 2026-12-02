@@ -9,12 +9,12 @@ public class PlayerMovement : MonoBehaviour
     private InputAction jumpAction;
     //private InputAction dashAction;
 
-    public float moveSpeed = 5f;
-    public float jumpForce = 5f;
+    public float moveSpeed = 16f;
+    public float jumpForce = 12f;
     //public float dashForce = 10f;
     public float cooldown = 5f;
     private float cooldownTimer = 0f;
-    public float rotationSpeed = 100f;
+    public float rotationSpeed = 5f;
     bool isGrounded = true;
 
     private void OnEnable()
@@ -70,14 +70,9 @@ public class PlayerMovement : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        if(collision.gameObject.tag == "floor")
+        if(collision.gameObject.tag == "Floor")
         {
             isGrounded = true;
         }
-    }
-
-    private void handleRotation()
-    {
-        
     }
 }
