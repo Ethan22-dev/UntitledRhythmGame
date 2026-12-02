@@ -496,7 +496,7 @@
                 {
                     "name": "",
                     "id": "dcf4f29f-2c08-420d-a8cf-1b9344dab587",
-                    "path": "<Mouse>/rightButton",
+                    "path": "<Keyboard>/leftShift",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

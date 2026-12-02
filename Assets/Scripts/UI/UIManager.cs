@@ -128,6 +128,7 @@ public class UIManager : MonoBehaviour
         {
             gamePaused = true;
             Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;   
             pauseMenu.transform.DOMove(new Vector2(960, 540), 1).SetUpdate(true);
             Debug.Log("Paused");
         }
@@ -135,6 +136,7 @@ public class UIManager : MonoBehaviour
         {
             gamePaused = false;
             Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.Locked;
             pauseMenu.transform.DOMove(new Vector2(960, -750), 1).SetUpdate(true);
             Debug.Log("Unpaused");
         }
@@ -144,6 +146,7 @@ public class UIManager : MonoBehaviour
     {
         gamePaused = true;
         Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
 
         comboGuideButtons[0].transform.DOMove(new Vector2(480, 1080), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
 
@@ -160,6 +163,7 @@ public class UIManager : MonoBehaviour
     {
         gamePaused = false;
         Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.Locked;
 
         comboGuideButtons[0].transform.DOMove(new Vector2(-480, 1080), 1, false).SetEase(Ease.InOutCirc).SetUpdate(true);
 

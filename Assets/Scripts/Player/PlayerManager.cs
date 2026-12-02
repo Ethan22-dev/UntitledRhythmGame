@@ -130,7 +130,7 @@ public class PlayerManager: MonoBehaviour
     {
         if (playerHealthText != null)
         {
-            playerHealthText.text = currentHealth.ToString();
+            playerHealthText.text = "HP: " + currentHealth.ToString();
         }
     }
 
@@ -206,6 +206,11 @@ public class PlayerManager: MonoBehaviour
     private void OnTriggerExit(Collider other) //Player will not jump to a target if none are in range of the trigger
     {
         target = null;
+    }
+
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     void Update()

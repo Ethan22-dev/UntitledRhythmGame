@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
-using UnityEditor.ShaderGraph.Internal;
 
 public enum EnemyState { Patrol, Chase, Attack }
 
