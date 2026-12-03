@@ -7,11 +7,12 @@ public class PlayerMovement : MonoBehaviour
 
     private InputAction moveAction;
     private InputAction jumpAction;
-    private InputAction dashAction;
+    private InputAction lookAction;
+    //private InputAction dashAction;
 
     public float moveSpeed = 16f;
     public float jumpForce = 12f;
-    public float dashForce = 10f;
+    //public float dashForce = 10f;
     public float cooldown = 5f;
     private float cooldownTimer = 0f;
     public float rotationSpeed = 5f;
@@ -26,7 +27,8 @@ public class PlayerMovement : MonoBehaviour
     {
         moveAction = inputActions.FindAction("Move");
         jumpAction = inputActions.FindAction("Jump");
-        dashAction = inputActions.FindAction("dash");
+        lookAction = inputActions.FindAction("Look");
+        //dashAction = inputActions.FindAction("dash");
 
         cooldownTimer = cooldown;
     }
@@ -35,15 +37,15 @@ public class PlayerMovement : MonoBehaviour
     {
         float horizontal = moveAction.ReadValue<Vector2>().x;
         float vertical = moveAction.ReadValue<Vector2>().y;
-        float mouseX = Mouse.current.delta.x.ReadValue();
-        float mouseY = Mouse.current.delta.y.ReadValue();
+        float mouseX = lookAction.ReadValue<Vector2>().x;
+        float mouseY = lookAction.ReadValue<Vector2>().y;
 
         transform.Rotate(Vector3.up, mouseX * Time.deltaTime * rotationSpeed);
 
 
         Vector3 movement = new Vector3(horizontal, 0f, vertical);
 
-        transform.Translate(movement * moveSpeed * Time.deltaTime, Space.World);
+        transform.Translate(movement * moveSpeed * Time.deltaTime, Space.Self);
 
         if (jumpAction.triggered && isGrounded)
         {
@@ -51,13 +53,13 @@ public class PlayerMovement : MonoBehaviour
             isGrounded = false;
         }
 
-        if (dashAction.triggered && cooldownTimer <= 0)
+        /*if (dashAction.triggered && cooldownTimer <= 0)
         {
             Vector3 dashDirection = new Vector3(horizontal, 0f, vertical).normalized;
             GetComponent<Rigidbody>().AddForce(dashDirection * dashForce, ForceMode.Impulse);
             Debug.Log("dashing");
             cooldownTimer = cooldown;
-        }
+        }*/
     }
 
     void FixedUpdate()
