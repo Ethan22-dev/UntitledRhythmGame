@@ -27,6 +27,8 @@ public class PlayerManager: MonoBehaviour
     public GameObject attack2;
     public GameObject attack3;
     public GameObject aoeAttack;
+    public ParticleSystem attackEffect1;
+    public ParticleSystem attackEffect2;
 
     public KeyCode lightKey = KeyCode.Mouse0;
     public KeyCode heavyKey = KeyCode.Mouse1;
@@ -79,6 +81,8 @@ public class PlayerManager: MonoBehaviour
         audioManager.PlaySFX(attackSound1);
         attack1.gameObject.SetActive(true);
         attack1.transform.localScale = new Vector3(0.5f, 0, 0.5f);
+        attackEffect1.transform.position = attack1.transform.position;
+        attackEffect1.Play();
         yield return new WaitForSeconds(waitTime);
         attack1.transform.localScale = Vector3.zero;
         attack1.gameObject.SetActive(false);
@@ -90,6 +94,8 @@ public class PlayerManager: MonoBehaviour
         audioManager.PlaySFX(attackSound2);
         attack2.gameObject.SetActive(true);
         attack2.transform.localScale = new Vector3(0.5f, 0, 0.5f);
+        attackEffect1.transform.position = attack2.transform.position;
+        attackEffect1.Play();
         yield return new WaitForSeconds(waitTime);
         attack2.transform.localScale = Vector3.zero;
         attack2.gameObject.SetActive(false);
@@ -101,6 +107,8 @@ public class PlayerManager: MonoBehaviour
         audioManager.PlaySFX(attackSound3);
         attack3.gameObject.SetActive(true);
         attack3.transform.localScale = new Vector3(0.5f, 0, 0.5f);
+        attackEffect1.transform.position = attack3.transform.position;
+        attackEffect1.Play();
         yield return new WaitForSeconds(waitTime);
         attack3.transform.localScale = Vector3.zero;
         attack3.gameObject.SetActive(false);
@@ -112,6 +120,8 @@ public class PlayerManager: MonoBehaviour
         audioManager.PlaySFX(attackSound4);
         aoeAttack.gameObject.SetActive(true);
         aoeAttack.transform.localScale = Vector3.one;
+        attackEffect2.transform.position = aoeAttack.transform.position;
+        attackEffect2.Play();
         yield return new WaitForSeconds(waitTime);
         aoeAttack.transform.localScale = Vector3.zero;
         aoeAttack.gameObject.SetActive(false);

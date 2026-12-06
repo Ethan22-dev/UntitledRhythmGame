@@ -6,6 +6,9 @@ using DG.Tweening;
 
 public class UIManager : MonoBehaviour
 {
+    private bool comboGuideOpen = false;
+    private bool pauseMenuOpen = false;
+
     [Header("Variables")]
     public bool gamePaused = false;
     private float fadeTime = 1.0f;
@@ -124,27 +127,28 @@ public class UIManager : MonoBehaviour
 
     public void PauseGame() //Opens and closes the pause menu with a slide animation
     {
-        if (Input.GetKeyDown(pauseKey) && !gamePaused)
+        if (Input.GetKeyDown(pauseKey) && !gamePaused && !comboGuideOpen)
         {
             gamePaused = true;
+            pauseMenuOpen = true;
             Time.timeScale = 0f;
             Cursor.lockState = CursorLockMode.None;   
             pauseMenu.transform.DOMove(new Vector2(960, 540), 1).SetUpdate(true);
-            Debug.Log("Paused");
         }
-        else if (Input.GetKeyDown(pauseKey) && gamePaused)
+        else if (Input.GetKeyDown(pauseKey) && gamePaused && !comboGuideOpen)
         {
             gamePaused = false;
+            pauseMenuOpen = false;
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.Locked;
             pauseMenu.transform.DOMove(new Vector2(960, -750), 1).SetUpdate(true);
-            Debug.Log("Unpaused");
         }
     }
 
     IEnumerator LoadComboGuides() //Opens combo guide menu with a slide animation
     {
         gamePaused = true;
+        comboGuideOpen = true;
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
 
@@ -162,6 +166,7 @@ public class UIManager : MonoBehaviour
     IEnumerator CloseComboGuides() //Opens combo guide menu with a slide animation
     {
         gamePaused = false;
+        comboGuideOpen = false;
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
 
@@ -195,11 +200,11 @@ public class UIManager : MonoBehaviour
     {
         PauseGame();
 
-        if (Input.GetKeyDown(comboGuideKey) && !gamePaused)
+        if (Input.GetKeyDown(comboGuideKey) && !gamePaused && !pauseMenuOpen)
         {
             StartCoroutine(LoadComboGuides());
         }
-        else if (Input.GetKeyDown(comboGuideKey) && gamePaused)
+        else if (Input.GetKeyDown(comboGuideKey) && gamePaused && !pauseMenuOpen)
         {
             StartCoroutine(CloseComboGuides());
             CloseWeaponGuide();

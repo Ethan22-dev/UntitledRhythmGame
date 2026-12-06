@@ -3,16 +3,18 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public UIManager uIManager;
+
     public InputActionAsset inputActions;
 
     private InputAction moveAction;
     private InputAction jumpAction;
     private InputAction lookAction;
-    //private InputAction dashAction;
+    private InputAction dashAction;
 
     public float moveSpeed = 16f;
     public float jumpForce = 12f;
-    //public float dashForce = 10f;
+    public float dashForce = 10f;
     public float cooldown = 5f;
     private float cooldownTimer = 0f;
     public float rotationSpeed = 5f;
@@ -28,7 +30,7 @@ public class PlayerMovement : MonoBehaviour
         moveAction = inputActions.FindAction("Move");
         jumpAction = inputActions.FindAction("Jump");
         lookAction = inputActions.FindAction("Look");
-        //dashAction = inputActions.FindAction("dash");
+        dashAction = inputActions.FindAction("dash");
 
         cooldownTimer = cooldown;
     }
@@ -47,19 +49,19 @@ public class PlayerMovement : MonoBehaviour
 
         transform.Translate(movement * moveSpeed * Time.deltaTime, Space.Self);
 
-        if (jumpAction.triggered && isGrounded)
+        if (jumpAction.triggered && isGrounded && !uIManager.gamePaused)
         {
             GetComponent<Rigidbody>().AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isGrounded = false;
         }
 
-        /*if (dashAction.triggered && cooldownTimer <= 0)
+        if (dashAction.triggered && cooldownTimer <= 0)
         {
             Vector3 dashDirection = new Vector3(horizontal, 0f, vertical).normalized;
-            GetComponent<Rigidbody>().AddForce(dashDirection * dashForce, ForceMode.Impulse);
+            GetComponent<Rigidbody>().AddRelativeForce(dashDirection * dashForce, ForceMode.Impulse);
             Debug.Log("dashing");
             cooldownTimer = cooldown;
-        }*/
+        }
     }
 
     void FixedUpdate()

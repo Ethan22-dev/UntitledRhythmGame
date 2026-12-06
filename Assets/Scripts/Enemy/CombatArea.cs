@@ -4,7 +4,7 @@ public class CombatArea : MonoBehaviour
 {
     [SerializeField] private GameObject[] enemiesInArea;
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other) //Spawns all enemies within a combat area
     {
         if (other.gameObject.CompareTag("Player"))
         {
